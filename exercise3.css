@@ -1,0 +1,28 @@
+*{box-sizing:border-box;font-family: system-ui,Segoe UI,Arial}
+.body{margin:20px;background:#fff;color:#111}
+.gallery-container{max-width:1200px;margin:0 auto}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;grid-auto-rows:200px}
+.item{position:relative;overflow:hidden;border-radius:8px}
+.item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease,filter .3s ease}
+.item:hover img{transform:scale(1.06);filter:brightness(.92)}
+
+/* Algunos items ocupan más espacio */
+.item.big{grid-column: span 2;grid-row: span 2}
+.item.tall{grid-row: span 2}
+
+/* Responsive tablet */
+@media (max-width: 1023px){
+  .gallery{grid-template-columns:repeat(3,1fr)}
+}
+/* Responsive mobile */
+@media (max-width: 767px){
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+  /* En móviles hacemos que los items grandes ocupen ancho completo y no rompan la rejilla verticalmente */
+  .item.big{grid-column: span 2;grid-row:auto}
+  .item.tall{grid-row:auto}
+}
+/* Small mobile single column */
+@media (max-width: 420px){
+  .gallery{grid-template-columns:1fr}
+  .item.big{grid-column: auto}
+}

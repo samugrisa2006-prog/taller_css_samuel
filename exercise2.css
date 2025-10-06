@@ -1,0 +1,42 @@
+*{box-sizing:border-box;font-family: Inter, Arial, sans-serif}
+body{margin:0;background:#eef2f5;color:#111}
+.dashboard{min-height:100vh;display:grid;grid-template-columns: 240px 1fr 320px;grid-template-rows:80px 1fr 60px;gap:20px;grid-template-areas:
+  "header header header"
+  "sidebar main widgets"
+  "footer footer footer";
+  padding:20px}
+.header{grid-area:header;background:#0b5cff;color:#fff;padding:18px;border-radius:8px;display:flex;align-items:center;font-size:1.2rem}
+.header .header-inner h1{margin:0;font-size:1.1rem}
+.sidebar{grid-area:sidebar;background:#fff;padding:16px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+.sidebar ul{list-style:none;padding:0;margin:0}
+.sidebar li{padding:8px 0;border-bottom:1px solid #f0f2f5}
+.sidebar a{color:#0b3a8a;text-decoration:none;display:block;padding:6px;border-radius:6px}
+.sidebar a:hover{background:rgba(11,92,255,0.06)}
+.main{grid-area:main;background:#fff;padding:18px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+.widgets{grid-area:widgets;display:grid;grid-template-columns:1fr;gap:12px}
+.widget{background:linear-gradient(180deg,#fff,#f7fbff);padding:14px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.widget h3{margin:0 0 8px 0;font-size:1rem}
+.kpi .kpi-value{font-size:1.6rem;font-weight:700;color:#0b6b3f}
+.kpi .kpi-sub{color:#667085;font-size:.9rem}
+.activity ul{padding-left:16px;margin:0}
+.progress .bar{background:#eef3fb;border-radius:8px;height:10px;overflow:hidden}
+.progress .bar span{display:block;height:100%;background:linear-gradient(90deg,#0b5cff,#0b8aff)}
+.small{font-size:.85rem;color:#6b7280}
+.mini-chart .sparkline{font-family:monospace;color:#1f2937}
+.footer{grid-area:footer;background:#f3f6fb;padding:12px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+
+/* Responsive: Tablet */
+@media (max-width: 1023px){
+  .dashboard{grid-template-columns:200px 1fr 260px}
+}
+/* Responsive: Mobile -> Coloca layout en una columna */
+@media (max-width: 767px){
+  /* Mobile: mostrar main antes que sidebar (contenido principal primero) */
+  .dashboard{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:
+    "header"
+    "main"
+    "sidebar"
+    "widgets"
+    "footer";padding:14px}
+  .widgets{grid-template-columns:repeat(2,1fr)}
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ejercicio 2 - Dashboard Grid</title>
+  <link rel="stylesheet" href="exercise2.css">
+</head>
+<body>
+  <div class="dashboard" role="application" aria-label="Panel de control">
+    <header class="header" role="banner">
+      <div class="header-inner">
+        <h1>Mi Dashboard</h1>
+      </div>
+    </header>
+
+    <aside class="sidebar" role="navigation" aria-label="Navegación principal">
+      <nav>
+        <ul>
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#">Analíticas</a></li>
+          <li><a href="#">Usuarios</a></li>
+          <li><a href="#">Configuración</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main" role="main">
+      <h2>Resumen</h2>
+      <section class="summary">
+        <p>Contenido principal del dashboard con información y reportes principales.</p>
+      </section>
+      <section class="details">
+        <h3>Reportes recientes</h3>
+        <p>Lista de reportes o gráficos (placeholder).</p>
+      </section>
+    </main>
+
+    <aside class="widgets" role="complementary" aria-label="Panel de widgets">
+      <div class="widget kpi" aria-label="Ventas del día">
+        <h3>Ventas</h3>
+        <p class="kpi-value">$4,320</p>
+        <p class="kpi-sub">Hoy</p>
+      </div>
+
+      <div class="widget activity" aria-label="Actividad reciente">
+        <h3>Actividad</h3>
+        <ul>
+          <li>Usuario A realizó una compra</li>
+          <li>Usuario B se registró</li>
+          <li>Backup completado</li>
+        </ul>
+      </div>
+
+      <div class="widget progress" aria-label="Progreso mensual">
+        <h3>Progreso</h3>
+        <div class="bar" aria-hidden="true"><span style="width:62%"></span></div>
+        <p class="small">62% objetivo mensual</p>
+      </div>
+
+      <div class="widget mini-chart" aria-label="Tráfico">
+        <h3>Tráfico</h3>
+        <div class="sparkline" aria-hidden="true">▁▂▃▅▆▇▆▅▃▂</div>
+      </div>
+    </aside>
+
+    <footer class="footer" role="contentinfo">© 2025 Mi Empresa</footer>
+  </div>
+</body>
+</html>
